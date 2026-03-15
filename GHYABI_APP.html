@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>غيابي · GHYABI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pr:#1a3a5c; --pl:#2563a8; --ac:#0ea5e9; --ac2:#06b6d4;
+  --ok:#10b981; --wa:#f59e0b; --er:#ef4444;
+  --bg:#f0f4f8; --cd:#fff; --tx:#1e293b; --mt:#64748b; --bd:#e2e8f0;
+  --nav-h:64px; --top-h:56px; --safe-b:env(safe-area-inset-bottom,0px);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'Cairo',sans-serif;background:var(--bg);
+  color:var(--tx);direction:rtl;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SCREENS ── */
+.screen{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+  transform:translateX(30px);
+}
+.screen.active{
+  opacity:1;pointer-events:all;transform:translateX(0);
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  height:var(--top-h);
+  background:var(--pr);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1rem;
+  padding-top:env(safe-area-inset-top,0);
+  flex-shrink:0;z-index:100;
+}
+.topbar-logo{font-size:20px;font-weight:900;color:#fff;letter-spacing:-1px}
+.topbar-logo span{color:var(--ac)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tb-icon{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.12);color:#fff;font-size:18px;
+  cursor:pointer;border:none;
+}
+.tb-back{
+  background:none;border:none;color:#fff;
+  font-size:22px;cursor:pointer;padding:4px 8px;
+  display:flex;align-items:center;gap:6px;
+}
+.tb-back span{font-size:14px;font-family:'Cairo',sans-serif;font-weight:600}
+.topbar-title{
+  font-size:15px;font-weight:700;color:#fff;
+  position:absolute;left:50%;transform:translateX(-50%);
+  pointer-events:none;white-space:nowrap;
+}
+.lang-row{
+  display:flex;gap:4px;background:rgba(255,255,255,.1);
+  border-radius:20px;padding:3px;
+}
+.lb{
+  background:transparent;border:none;color:rgba(255,255,255,.7);
+  padding:3px 10px;border-radius:16px;font-size:11px;
+  font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;
+}
+.lb.on{background:#fff;color:var(--pr)}
+
+/* ── SCROLL CONTENT ── */
+.scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:calc(var(--nav-h) + var(--safe-b) + 12px);
+}
+.scroll.no-nav{padding-bottom:20px}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  height:var(--nav-h);
+  background:var(--cd);
+  border-top:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-around;
+  padding-bottom:var(--safe-b);
+  flex-shrink:0;
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;gap:2px;cursor:pointer;
+  padding:6px 0;border:none;background:none;
+}
+.nav-item .ni{font-size:22px}
+.nav-item .nl{font-size:10px;color:var(--mt);font-family:'Cairo',sans-serif;font-weight:600}
+.nav-item.active .nl{color:var(--pr)}
+.nav-item.active .ni{filter:drop-shadow(0 0 4px rgba(26,58,92,.3))}
+
+/* ── HERO SPLASH ── */
+.splash{
+  flex:1;
+  background:linear-gradient(160deg,#0f2440 0%,#1a3a5c 50%,#1e4d7a 80%,#0ea5e9 100%);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:2rem 1.5rem;text-align:center;color:#fff;
+  gap:1.2rem;
+}
+.splash-badge{
+  background:rgba(14,165,233,.2);border:1px solid rgba(14,165,233,.4);
+  color:#7dd3fc;padding:5px 16px;border-radius:20px;font-size:12px;
+}
+.splash h1{font-size:38px;font-weight:900;line-height:1.1;letter-spacing:-1.5px}
+.splash h1 span{color:#38bdf8}
+.splash p{font-size:14px;color:rgba(255,255,255,.75);line-height:1.7;max-width:320px}
+.splash-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:320px;
+  margin-top:.5rem;
+}
+.splash-stat{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-md);padding:.7rem;text-align:center;
+}
+.splash-stat .sn{font-size:20px;font-weight:900;color:#38bdf8}
+.splash-stat .sl{font-size:10px;color:rgba(255,255,255,.6)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;border-radius:var(--r-lg);font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;border:none;
+  transition:transform .12s,opacity .12s;width:100%;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ac);color:#fff}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-dark{background:var(--pr);color:#fff}
+.btn-sm{padding:10px 18px;font-size:13px;border-radius:var(--r-md);width:auto}
+.btn-danger{background:#fef2f2;color:var(--er);border:1px solid #fecaca}
+.btn-success{background:#f0fdf4;color:var(--ok);border:1px solid #bbf7d0}
+
+/* ── CARDS ── */
+.card{
+  background:var(--cd);border:1px solid var(--bd);
+  border-radius:var(--r-lg);overflow:hidden;
+}
+.card-header{
+  padding:.9rem 1rem;border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  font-weight:700;font-size:14px;color:var(--pr);
+}
+.card-body{padding:1rem}
+.section-pad{padding:1rem}
+.section-pad + .section-pad{padding-top:0}
+
+/* ── STAT CARDS ── */
+.stats-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:1rem;
+}
+.stat-card{
+  background:var(--cd);border:1px solid var(--bd);
+  border-radius:var(--r-md);padding:1rem .8rem;text-align:center;
+}
+.stat-card .sn{font-size:24px;font-weight:900;line-height:1}
+.stat-card .sl{font-size:11px;color:var(--mt);margin-top:3px}
+.stat-card .sx{font-size:10px;margin-top:3px}
+.blue{color:var(--pr)}.green{color:var(--ok)}.amber{color:var(--wa)}.red{color:var(--er)}
+.bg-blue{background:#eff6ff}.bg-green{background:#f0fdf4}
+.bg-amber{background:#fffbeb}.bg-red{background:#fef2f2}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-flex;align-items:center;padding:2px 9px;
+  border-radius:16px;font-size:10px;font-weight:700;
+}
+.bd-er{background:#fef2f2;color:#dc2626}
+.bd-ok{background:#f0fdf4;color:#16a34a}
+.bd-wa{background:#fffbeb;color:#d97706}
+.bd-in{background:#eff6ff;color:#2563eb}
+.bd-pr{background:#f5f3ff;color:#7c3aed}
+
+/* ── LIST ROWS ── */
+.list-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 1rem;border-bottom:1px solid #f8fafc;
+}
+.list-row:last-child{border-bottom:none}
+.list-row .lr-icon{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;flex-shrink:0;
+}
+.lr-info{flex:1;min-width:0}
+.lr-info .lr-name{font-size:14px;font-weight:600;color:var(--tx)}
+.lr-info .lr-sub{font-size:11px;color:var(--mt);margin-top:1px}
+.lr-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+
+/* ── AVATAR COLORS ── */
+.av-blue{background:#dbeafe;color:#1d4ed8}
+.av-green{background:#dcfce7;color:#15803d}
+.av-orange{background:#fed7aa;color:#c2410c}
+.av-purple{background:#ede9fe;color:#6d28d9}
+.av-pink{background:#fce7f3;color:#9d174d}
+.av-teal{background:#ccfbf1;color:#0f766e}
+
+/* ── INPUT / FORM ── */
+.form-group{margin-bottom:1rem}
+.form-label{
+  display:block;font-size:12px;font-weight:600;
+  color:var(--mt);margin-bottom:5px;
+}
+.form-input,.form-select{
+  width:100%;padding:13px 14px;
+  border:1px solid var(--bd);border-radius:var(--r-md);
+  font-family:'Cairo',sans-serif;font-size:14px;
+  background:var(--bg);color:var(--tx);
+  -webkit-appearance:none;appearance:none;
+}
+.form-input:focus,.form-select:focus{
+  outline:none;border-color:var(--ac);background:#fff;
+}
+
+/* ── TOGGLE SWITCH ── */
+.toggle-btn{
+  padding:8px 16px;border-radius:var(--r-sm);
+  font-family:'Cairo',sans-serif;font-size:12px;
+  font-weight:700;cursor:pointer;border:1px solid var(--bd);
+  transition:all .15s;
+}
+.tog-present{background:#f0fdf4;color:#16a34a;border-color:#bbf7d0}
+.tog-absent{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.tog-selected{transform:scale(1.05);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+
+/* ── CHARTS ── */
+.chart-bars{
+  display:flex;align-items:flex-end;gap:6px;
+  height:100px;padding:0 .5rem;
+}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{
+  width:100%;background:var(--pl);border-radius:4px 4px 0 0;
+  transition:height .3s;
+}
+.bar-lbl{font-size:10px;color:var(--mt)}
+.bar-val{font-size:10px;font-weight:700;color:var(--pr)}
+
+/* ── TIMETABLE ── */
+.timetable{
+  display:grid;grid-template-columns:50px repeat(5,1fr);
+  gap:1px;background:var(--bd);border-radius:var(--r-md);overflow:hidden;
+  font-size:10px;
+}
+.tgc{
+  background:var(--cd);padding:6px 3px;text-align:center;
+  color:var(--mt);line-height:1.3;
+}
+.tg-hdr{background:var(--pr);color:#fff;font-weight:700;font-size:9px}
+.tg-time{background:#f8fafc;font-weight:600;font-size:9px}
+.tg-sub{font-weight:600;font-size:9px;color:var(--tx)}
+.tg-abs{background:#fff1f2;color:#dc2626;font-weight:700}
+
+/* ── NOTIFICATION ITEM ── */
+.notif-item{
+  background:var(--cd);border:1px solid var(--bd);
+  border-radius:var(--r-lg);padding:1rem;margin-bottom:.7rem;
+}
+.notif-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:8px;margin-bottom:.3rem;
+}
+.notif-title{font-size:13px;font-weight:700}
+.notif-body{font-size:12px;color:var(--mt);line-height:1.5}
+.notif-time{font-size:10px;color:var(--mt);margin-top:.3rem}
+.tts-btn{
+  display:flex;align-items:center;gap:5px;
+  background:#eff6ff;color:#2563eb;
+  border:1px solid #bfdbfe;padding:5px 12px;
+  border-radius:var(--r-sm);font-family:'Cairo',sans-serif;
+  font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;
+  flex-shrink:0;
+}
+
+/* ── CHAT ── */
+.chat-messages{
+  flex:1;overflow-y:auto;padding:.5rem 1rem;
+  display:flex;flex-direction:column;gap:10px;
+}
+.msg{display:flex;gap:8px;max-width:85%}
+.msg.bot{align-self:flex-start}
+.msg.usr{align-self:flex-end;flex-direction:row-reverse}
+.msg-bubble{
+  padding:10px 14px;border-radius:14px;
+  font-size:13px;line-height:1.5;
+}
+.msg.bot .msg-bubble{
+  background:#f1f5f9;color:var(--tx);
+  border-radius:4px 14px 14px 14px;
+}
+.msg.usr .msg-bubble{
+  background:var(--pr);color:#fff;
+  border-radius:14px 4px 14px 14px;
+}
+.msg-av{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;background:#dbeafe;
+}
+.chat-input-row{
+  display:flex;gap:8px;padding:.75rem 1rem;
+  border-top:1px solid var(--bd);background:var(--cd);
+}
+.chat-input{
+  flex:1;padding:10px 14px;border:1px solid var(--bd);
+  border-radius:var(--r-md);font-family:'Cairo',sans-serif;
+  font-size:13px;background:var(--bg);
+}
+.chat-input:focus{outline:none;border-color:var(--ac)}
+.chat-send{
+  background:var(--pr);color:#fff;border:none;
+  padding:10px 16px;border-radius:var(--r-md);
+  font-family:'Cairo',sans-serif;font-size:13px;
+  font-weight:700;cursor:pointer;
+}
+.quick-asks{
+  display:flex;gap:6px;padding:.5rem 1rem;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.quick-asks::-webkit-scrollbar{display:none}
+.qa-btn{
+  white-space:nowrap;padding:6px 14px;
+  border-radius:16px;border:1px solid var(--bd);
+  background:var(--cd);font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:600;cursor:pointer;
+  color:var(--tx);flex-shrink:0;
+}
+
+/* ── FOUNDER SECTION ── */
+.founder-card{
+  background:linear-gradient(135deg,#f0f7ff,#e0f2fe);
+  border-radius:var(--r-xl);padding:1.5rem;margin:1rem;
+  border:1px solid #bfdbfe;
+}
+.founder-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pr),var(--ac));
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:#fff;font-weight:900;margin:0 auto 1rem;
+}
+.award-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fef9c3;color:#854d0e;border:1px solid #fde68a;
+  padding:5px 12px;border-radius:16px;font-size:11px;font-weight:700;
+}
+.tag-pill{
+  display:inline-flex;align-items:center;
+  background:#eff6ff;color:#2563eb;padding:4px 12px;
+  border-radius:16px;font-size:11px;font-weight:600;
+}
+.quote-block{
+  background:rgba(59,130,246,.06);border-right:3px solid var(--ac);
+  padding:12px 14px;border-radius:0 var(--r-md) var(--r-md) 0;
+  margin-top:1rem;
+}
+.quote-block p{font-size:13px;font-style:italic;color:var(--pr);font-weight:700;line-height:1.6}
+
+/* ── DROPOUT STATS ── */
+.dropout-alert{
+  background:#fef2f2;border:1px solid #fecaca;
+  border-radius:var(--r-lg);padding:1rem;margin-bottom:1rem;
+}
+.big-stat{
+  background:var(--cd);border:1px solid var(--bd);
+  border-radius:var(--r-md);padding:.9rem;text-align:center;
+}
+.big-stat .bn{font-size:30px;font-weight:900;line-height:1}
+.big-stat .bl{font-size:11px;color:var(--mt);margin-top:3px;line-height:1.3}
+.solution-box{
+  background:linear-gradient(135deg,var(--pr),var(--pl));
+  border-radius:var(--r-xl);padding:1.4rem;
+}
+.sol-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:var(--r-md);padding:1rem;margin-bottom:.7rem;
+}
+.sol-card h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:.3rem}
+.sol-card p{font-size:12px;color:rgba(255,255,255,.8);line-height:1.5}
+
+/* ── LOGIN ── */
+.login-wrap{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:1.5rem;background:var(--bg);
+}
+.login-card{
+  background:var(--cd);border-radius:var(--r-xl);
+  border:1px solid var(--bd);padding:2rem 1.5rem;
+  width:100%;max-width:400px;text-align:center;
+}
+.login-icon{font-size:44px;margin-bottom:1rem}
+.role-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#eff6ff;color:#2563eb;padding:4px 14px;
+  border-radius:20px;font-size:12px;margin-bottom:1.2rem;font-weight:700;
+}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 12px);
+  left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ok);color:#fff;padding:11px 20px;
+  border-radius:var(--r-lg);font-size:13px;font-weight:700;
+  opacity:0;transition:all .3s;z-index:9999;white-space:nowrap;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── SECTION HEADER ── */
+.page-title{
+  font-size:18px;font-weight:800;color:var(--pr);
+  padding:1rem 1rem .5rem;
+}
+.section-title{
+  font-size:14px;font-weight:700;color:var(--mt);
+  padding:.8rem 1rem .4rem;
+  text-transform:uppercase;letter-spacing:.5px;font-size:11px;
+}
+
+/* ── FEATURE CARDS ── */
+.feat-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:0 1rem 1rem;
+}
+.feat-card{
+  background:var(--cd);border:1px solid var(--bd);
+  border-radius:var(--r-lg);padding:1rem;
+}
+.feat-icon{
+  width:38px;height:38px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:.6rem;
+}
+.feat-card h3{font-size:12px;font-weight:700;color:var(--pr);margin-bottom:.2rem}
+.feat-card p{font-size:11px;color:var(--mt);line-height:1.5}
+
+/* ── ROLE CARDS (landing) ── */
+.role-cards{display:flex;flex-direction:column;gap:10px;padding:0 1rem 1rem}
+.role-card{
+  background:var(--cd);border:1px solid var(--bd);
+  border-radius:var(--r-xl);padding:1.2rem;
+  display:flex;align-items:center;gap:1rem;cursor:pointer;
+  transition:transform .12s;
+}
+.role-card:active{transform:scale(.98)}
+.role-card .rc-icon{
+  width:50px;height:50px;border-radius:var(--r-lg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;flex-shrink:0;
+}
+.role-card h3{font-size:14px;font-weight:800;color:var(--pr);margin-bottom:.2rem}
+.role-card p{font-size:11px;color:var(--mt);line-height:1.4}
+.role-card .rc-arrow{font-size:18px;color:var(--mt);margin-right:auto}
+
+/* ── DONUT (simple SVG) ── */
+.donut-legend{display:flex;flex-wrap:wrap;gap:8px;padding:.5rem 0}
+.dl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mt)}
+.dl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ── TABS ── */
+.tab-bar{
+  display:flex;border-bottom:1px solid var(--bd);
+  background:var(--cd);padding:0 1rem;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-item{
+  padding:12px 14px;font-size:13px;font-weight:600;
+  color:var(--mt);cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:all .15s;
+  font-family:'Cairo',sans-serif;background:none;border-top:none;
+  border-right:none;border-left:none;flex-shrink:0;
+}
+.tab-item.active{color:var(--pr);border-bottom-color:var(--pr)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── PROGRESS BAR ── */
+.prog-bar{
+  height:6px;background:var(--bd);border-radius:3px;overflow:hidden;
+}
+.prog-fill{height:100%;border-radius:3px;transition:width 1s ease}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--bd);margin:.5rem 0}
+
+/* ── SCREEN-SPECIFIC ── */
+#screen-landing .scroll{padding-bottom:20px}
+#screen-chat{overflow:hidden}
+#screen-chat .scroll{display:none}
+#screen-chat .chat-body{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+}
+
+/* UTILITY */
+.text-center{text-align:center}
+.text-right{text-align:right}
+.flex{display:flex}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.gap-4{gap:1rem}
+.p-4{padding:1rem}
+.pb-0{padding-bottom:0}
+.mt-1{margin-top:.25rem}
+.mt-2{margin-top:.5rem}
+.mb-1{margin-bottom:.25rem}
+.mb-2{margin-bottom:.5rem}
+.mb-4{margin-bottom:1rem}
+.fw-700{font-weight:700}
+.fw-900{font-weight:900}
+.fs-12{font-size:12px}
+.fs-11{font-size:11px}
+.color-mt{color:var(--mt)}
+.color-pr{color:var(--pr)}
+.w-full{width:100%}
+.lh-6{line-height:1.6}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">&#10003; تم الإرسال بنجاح</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 1: LANDING
+═══════════════════════════════════ -->
+<div class="screen active" id="screen-landing">
+  <div class="topbar">
+    <div class="topbar-logo">غيابي<span>.</span></div>
+    <div class="topbar-right">
+      <div class="lang-row">
+        <button class="lb on" onclick="setL('ar')">ع</button>
+        <button class="lb" onclick="setL('fr')">Fr</button>
+        <button class="lb" onclick="setL('en')">En</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll no-nav">
+    <!-- HERO -->
+    <div class="splash">
+      <div class="splash-badge" data-k="hb">🎓 منصة رقمية لإدارة الحضور والغياب</div>
+      <h1 data-k="h1">رقّم <span>الحضور</span><br>وانتهى الأمر</h1>
+      <p data-k="hp">منصة غيابي تربط المدرسة بالأستاذ وولي الأمر في نظام واحد ذكي وسريع وشفاف</p>
+      <div class="splash-stats">
+        <div class="splash-stat"><div class="sn">+500</div><div class="sl" data-k="s1">مدرسة موثوقة</div></div>
+        <div class="splash-stat"><div class="sn">98%</div><div class="sl" data-k="s2">رضا المستخدمين</div></div>
+        <div class="splash-stat"><div class="sn">-80%</div><div class="sl" data-k="s3">توفير في الوقت</div></div>
+        <div class="splash-stat"><div class="sn">24/7</div><div class="sl" data-k="s4">متاح دائماً</div></div>
+      </div>
+    </div>
+
+    <!-- ROLE CARDS -->
+    <div class="section-title" data-k="rt">اختر دورك وابدأ</div>
+    <div class="role-cards">
+      <div class="role-card" onclick="loginAs('director')">
+        <div class="rc-icon bg-blue">🏫</div>
+        <div>
+          <h3 data-k="r1t">مدير المدرسة</h3>
+          <p data-k="r1p">إحصائيات، لوائح الغياب، وشات بوت ذكي</p>
+        </div>
+        <div class="rc-arrow">›</div>
+      </div>
+      <div class="role-card" onclick="loginAs('teacher')">
+        <div class="rc-icon bg-green">👨‍🏫</div>
+        <div>
+          <h3 data-k="r2t">الأستاذ</h3>
+          <p data-k="r2p">تسجيل الغياب بنقرة وإرساله فوراً</p>
+        </div>
+        <div class="rc-arrow">›</div>
+      </div>
+      <div class="role-card" onclick="loginAs('parent')">
+        <div class="rc-icon bg-amber">👨‍👩‍👦</div>
+        <div>
+          <h3 data-k="r3t">ولي الأمر</h3>
+          <p data-k="r3p">استعمال الزمان وإشعارات صوتية</p>
+        </div>
+        <div class="rc-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section-title" data-k="ft">لماذا غيابي؟</div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon bg-blue">📊</div><h3 data-k="f1t">إحصائيات فورية</h3><p data-k="f1p">بيانات يومية وأسبوعية وشهرية</p></div>
+      <div class="feat-card"><div class="feat-icon bg-green">⚡</div><h3 data-k="f2t">تسجيل سريع</h3><p data-k="f2p">ثوانٍ لتسجيل كامل الغياب</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fff7ed">🔔</div><h3 data-k="f3t">إشعارات فورية</h3><p data-k="f3p">ولي الأمر يعلم فوراً</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fdf4ff">🤖</div><h3 data-k="f4t">شات بوت ذكي</h3><p data-k="f4p">بحث ذكي في البيانات</p></div>
+      <div class="feat-card"><div class="feat-icon bg-red">🔒</div><h3 data-k="f5t">أمان وخصوصية</h3><p data-k="f5p">بيانات محمية ومشفرة</p></div>
+      <div class="feat-card"><div class="feat-icon bg-green">📱</div><h3 data-k="f6t">واجهة سهلة</h3><p data-k="f6p">صوتي للآباء الأميين</p></div>
+    </div>
+
+    <!-- ABOUT / FOUNDER TEASER -->
+    <div class="section-title" data-k="nf">المؤسس</div>
+    <div class="founder-card" style="margin:0 1rem 1rem">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
+        <div class="founder-avatar" style="width:56px;height:56px;font-size:20px">ي</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;color:var(--pr)" data-k="fn">السيد يوسف الراحل</div>
+          <div style="font-size:11px;color:var(--mt)">🇲🇦 <span data-k="fc">السمارة، المغرب</span></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--mt);margin-top:.4rem;line-height:1.6" data-k="fb1">السيد يوسف الراحل شاب مغربي من مدينة السمارة، مهتم بالعمل المجتمعي وخدمة الشباب.</p>
+      <button class="btn btn-dark btn-sm" style="margin-top:1rem;width:100%" onclick="goto('dropout')">الهدر المدرسي بالمغرب ←</button>
+    </div>
+
+    <!-- SUBSCRIPTION CARD -->
+    <div class="section-title" data-k="sub_title">الاشتراك السنوي</div>
+    <div style="margin:0 1rem 1rem">
+      <div style="background:linear-gradient(135deg,var(--pr),var(--pl));border-radius:var(--r-xl);padding:1.4rem;color:#fff;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;left:-20px;width:100px;height:100px;background:rgba(255,255,255,.06);border-radius:50%"></div>
+        <div style="position:absolute;bottom:-30px;right:-10px;width:130px;height:130px;background:rgba(255,255,255,.04);border-radius:50%"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <div>
+            <div style="font-size:11px;color:rgba(255,255,255,.65);margin-bottom:2px" data-k="sub_lbl">اشتراك سنوي كامل</div>
+            <div style="font-size:28px;font-weight:900;letter-spacing:-1px">350 <span style="font-size:14px;font-weight:600">درهم</span></div>
+          </div>
+          <div style="background:rgba(255,255,255,.12);border-radius:var(--r-lg);padding:.6rem 1rem;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.2)" data-k="sub_year">/ سنة</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.85)"><span style="color:#6ee7b7;font-size:14px">✓</span><span data-k="sub_f1">جميع لوحات التحكم: مدير، أستاذ، ولي الأمر</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.85)"><span style="color:#6ee7b7;font-size:14px">✓</span><span data-k="sub_f2">إشعارات فورية غير محدودة</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.85)"><span style="color:#6ee7b7;font-size:14px">✓</span><span data-k="sub_f3">شات بوت ذكي + تقارير شاملة</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.85)"><span style="color:#6ee7b7;font-size:14px">✓</span><span data-k="sub_f4">دعم تقني مباشر على مدار السنة</span></div>
+        </div>
+        <button class="btn" style="background:#fff;color:var(--pr);font-size:14px;border-radius:var(--r-md)" onclick="goto('subscribe')" data-k="sub_btn">اشترك الآن ←</button>
+      </div>
+    </div>
+
+    <!-- SUPPORT CONTACT -->
+    <div class="section-title" data-k="sup_title">التواصل والدعم</div>
+    <div style="margin:0 1rem 1rem;display:flex;flex-direction:column;gap:8px">
+      <a href="/cdn-cgi/l/email-protection#3d4f5c55585144135e5253495c5e497d5a505c5451135e5250" style="text-decoration:none">
+        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:var(--r-lg);padding:1rem;display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">✉️</div>
+          <div>
+            <div style="font-size:11px;color:var(--mt);margin-bottom:2px" data-k="sup_email_lbl">البريد الإلكتروني</div>
+            <div style="font-size:13px;font-weight:700;color:var(--pr)"><span class="__cf_email__" data-cfemail="e0928188858c99ce838f8e94818394a0878d81898cce838f8d">[email&#160;protected]</span></div>
+          </div>
+        </div>
+      </a>
+      <a href="tel:+212698813057" style="text-decoration:none">
+        <div style="background:var(--cd);border:1px solid var(--bd);border-radius:var(--r-lg);padding:1rem;display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📞</div>
+          <div>
+            <div style="font-size:11px;color:var(--mt);margin-bottom:2px" data-k="sup_phone_lbl">الهاتف / واتساب</div>
+            <div style="font-size:13px;font-weight:700;color:var(--ok)">+212 698 813 057</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div style="text-align:center;padding:1rem;font-size:11px;color:var(--mt)">
+      © 2024 <strong style="color:var(--pr)">غيابي · GHYABI</strong> · <span data-k="ftx">مبادرة السيد يوسف الراحل من مدينة السمارة</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN: SUBSCRIBE
+═══════════════════════════════════ -->
+<div class="screen" id="screen-subscribe">
+  <div class="topbar">
+    <button class="tb-back" onclick="goto('landing')">&#8249;</button>
+    <div class="topbar-title" data-k="sub_title">الاشتراك السنوي</div>
+    <div></div>
+  </div>
+  <div class="scroll no-nav">
+    <div style="background:linear-gradient(135deg,#0f2440,#1a3a5c);padding:2rem 1.5rem;text-align:center;color:#fff">
+      <div style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:.5rem" data-k="sub_lbl">اشتراك سنوي شامل</div>
+      <div style="font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1">350</div>
+      <div style="font-size:16px;color:rgba(255,255,255,.7);margin-bottom:1rem">درهم / سنة</div>
+      <div style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:20px;display:inline-block;padding:4px 16px;font-size:12px;color:#6ee7b7" data-k="sub_free">تجربة مجانية 30 يوماً</div>
+    </div>
+    <div class="section-pad">
+      <div class="card">
+        <div class="card-header" data-k="sub_includes">ما يشمله الاشتراك</div>
+        <div class="list-row">
+          <div style="width:32px;height:32px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#128202;</div>
+          <div class="lr-info"><div class="lr-name" data-k="sub_i1">لوحة تحكم المدير الكاملة</div><div class="lr-sub" data-k="sub_i1s">إحصائيات + تقارير + شات بوت</div></div>
+        </div>
+        <div class="list-row">
+          <div style="width:32px;height:32px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#128104;&#8205;&#127979;</div>
+          <div class="lr-info"><div class="lr-name" data-k="sub_i2">واجهة الأستاذ</div><div class="lr-sub" data-k="sub_i2s">تسجيل وإرسال الغياب فوري</div></div>
+        </div>
+        <div class="list-row">
+          <div style="width:32px;height:32px;border-radius:50%;background:#fff7ed;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#128106;</div>
+          <div class="lr-info"><div class="lr-name" data-k="sub_i3">واجهة ولي الأمر</div><div class="lr-sub" data-k="sub_i3s">توقيت + إشعارات صوتية</div></div>
+        </div>
+        <div class="list-row">
+          <div style="width:32px;height:32px;border-radius:50%;background:#fdf4ff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#129302;</div>
+          <div class="lr-info"><div class="lr-name" data-k="sub_i4">شات بوت ذكي غير محدود</div><div class="lr-sub" data-k="sub_i4s">بحث فوري في أي بيانات</div></div>
+        </div>
+        <div class="list-row">
+          <div style="width:32px;height:32px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#128276;</div>
+          <div class="lr-info"><div class="lr-name" data-k="sub_i5">إشعارات غير محدودة</div><div class="lr-sub" data-k="sub_i5s">تنبيهات فورية لجميع الأدوار</div></div>
+        </div>
+        <div class="list-row">
+          <div style="width:32px;height:32px;border-radius:50%;background:#fef2f2;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#128737;</div>
+          <div class="lr-info"><div class="lr-name" data-k="sub_i6">دعم تقني على مدار السنة</div><div class="lr-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbc9dad3ded7c295d8d4d5cfdad8cffbdcd6dad2d795d8d4d6">[email&#160;protected]</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-pad" style="padding-top:0">
+      <button class="btn btn-dark" style="margin-bottom:.8rem" onclick="subContact('email')">&#10003; <span data-k="sub_order_email">اطلب الاشتراك عبر البريد</span></button>
+      <a href="tel:+212698813057" style="text-decoration:none;display:block">
+        <button class="btn" style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;width:100%">
+          &#128222; <span data-k="sub_order_phone">اتصل: +212 698 813 057</span>
+        </button>
+      </a>
+    </div>
+    <div class="section-pad" style="padding-top:0">
+      <div style="background:#f8fafc;border-radius:var(--r-lg);padding:1rem;text-align:center;border:1px solid var(--bd)">
+        <div style="font-size:12px;color:var(--mt);line-height:2" data-k="sub_note">للتواصل والاستفسار حول الاشتراك<br><strong style="color:var(--pr)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f785969f929b8ed994989983969483b7909a969e9bd994989a">[email&#160;protected]</a></strong><br><strong style="color:var(--ok)">+212 698 813 057</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 2: LOGIN
+═══════════════════════════════════ -->
+<div class="screen" id="screen-login">
+  <div class="topbar">
+    <button class="tb-back" onclick="goto('landing')">‹ <span data-k="nh">الرئيسية</span></button>
+    <div class="topbar-title" data-k="lt">تسجيل الدخول</div>
+    <div></div>
+  </div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <div class="role-badge" id="login-role-badge">👤</div>
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:.3rem" data-k="lw">مرحباً بك في غيابي</h2>
+      <p style="font-size:12px;color:var(--mt);margin-bottom:1.3rem" data-k="lsub">اختر دورك وأدخل بياناتك</p>
+      <div class="form-group">
+        <label class="form-label" data-k="lr">الدور</label>
+        <select class="form-select" id="rsel" onchange="ulr()">
+          <option value="director" data-k="od">مدير المدرسة</option>
+          <option value="teacher" data-k="ot">الأستاذ</option>
+          <option value="parent" data-k="op">ولي الأمر</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-k="lem">البريد الإلكتروني</label>
+        <input type="email" class="form-input" placeholder="exemple@education.ma"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-k="lpw">كلمة المرور</label>
+        <input type="password" class="form-input" placeholder="••••••••"/>
+      </div>
+      <button class="btn btn-dark" onclick="doLogin()" data-k="lb">دخول المنصة       <button class="btn btn-dark" onclick="doLogin()" data-k="lb">دخول المنصة →</button>#8592;</button>
+      <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--bd);text-align:center">
+        <div style="font-size:11px;color:var(--mt);margin-bottom:.6rem" data-k="no_account">ليس لديك حساب بعد؟</div>
+        <button class="btn" style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;font-size:13px;padding:10px;width:100%" onclick="goto('subscribe')" data-k="sub_cta">      <button class="btn btn-dark" onclick="doLogin()" data-k="lb">دخول المنصة →</button>#127881; اشترك بـ 350 درهم / سنة</button>
+      </div>
+      <div style="margin-top:.8rem;text-align:center"><a href="/cdn-cgi/l/email-protection#f1839099949d88df929e9f85909285b1969c90989ddf929e9c" style="font-size:11px;color:var(--mt);text-decoration:none">      <button class="btn btn-dark" onclick="doLogin()" data-k="lb">دخول المنصة →</button>#9993;      <button class="btn btn-dark" onclick="doLogin()" data-k="lb">دخول المنصة →</button>#65039; <span class="__cf_email__" data-cfemail="c3b1a2aba6afbaeda0acadb7a2a0b783a4aea2aaafeda0acae">[email&#160;protected]</span></a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 3: DIRECTOR DASHBOARD
+═══════════════════════════════════ -->
+<div class="screen" id="screen-director">
+  <div class="topbar">
+    <button class="tb-back" onclick="goto('login')">‹</button>
+    <div class="topbar-title" data-k="dstit">📊 لوحة المدير</div>
+    <button class="tb-icon" onclick="goto('chat-dir')">🤖</button>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-item active" onclick="dirTab('stats',this)" data-k="sb1">الإحصائيات</button>
+    <button class="tab-item" onclick="dirTab('daily',this)" data-k="sb2">اليومي</button>
+    <button class="tab-item" onclick="dirTab('weekly',this)" data-k="sb3">الأسبوعي</button>
+    <button class="tab-item" onclick="dirTab('monthly',this)">الشهري</button>
+  </div>
+
+  <div class="scroll">
+    <!-- STATS TAB -->
+    <div class="tab-panel active" id="dir-stats">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sn blue">847</div><div class="sl" data-k="d1">إجمالي التلاميذ</div><div class="sx green">↑ 12 جديد</div></div>
+        <div class="stat-card"><div class="sn red">34</div><div class="sl" data-k="d2">غياب اليوم</div><div class="sx red">↑ 8%</div></div>
+        <div class="stat-card"><div class="sn amber">156</div><div class="sl" data-k="d3">غياب الأسبوع</div><div class="sx green">↓ 3%</div></div>
+        <div class="stat-card"><div class="sn green">96%</div><div class="sl" data-k="d4">نسبة الحضور</div><div class="sx green">↑ مستقر</div></div>
+      </div>
+
+      <!-- WEEKLY CHART -->
+      <div class="section-pad">
+        <div class="card">
+          <div class="card-header" data-k="cw">غياب الأسبوع <span class="badge bd-in">7 أيام</span></div>
+          <div class="card-body">
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar-val">28</div><div class="bar" style="height:44px"></div><div class="bar-lbl" data-k="dy1">إث</div></div>
+              <div class="bar-wrap"><div class="bar-val">45</div><div class="bar" style="height:70px;background:var(--er)"></div><div class="bar-lbl" data-k="dy2">ثل</div></div>
+              <div class="bar-wrap"><div class="bar-val">22</div><div class="bar" style="height:34px"></div><div class="bar-lbl" data-k="dy3">أر</div></div>
+              <div class="bar-wrap"><div class="bar-val">38</div><div class="bar" style="height:60px"></div><div class="bar-lbl" data-k="dy4">خم</div></div>
+              <div class="bar-wrap"><div class="bar-val">19</div><div class="bar" style="height:30px;background:var(--ok)"></div><div class="bar-lbl" data-k="dy5">جم</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLASS BREAKDOWN -->
+      <div class="section-pad" style="padding-top:0">
+        <div class="card">
+          <div class="card-header" data-k="cc">توزيع حسب القسم</div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:16px">
+              <svg width="80" height="80" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e2e8f0" stroke-width="3.8"/>
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1a3a5c" stroke-width="3.8" stroke-dasharray="35 65" stroke-dashoffset="25" transform="rotate(-90 18 18)"/>
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="#0ea5e9" stroke-width="3.8" stroke-dasharray="25 75" stroke-dashoffset="-10" transform="rotate(-90 18 18)"/>
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="#ef4444" stroke-width="3.8" stroke-dasharray="20 80" stroke-dashoffset="-35" transform="rotate(-90 18 18)"/>
+                <circle cx="18" cy="18" r="15.9" fill="none" stroke="#10b981" stroke-width="3.8" stroke-dasharray="20 80" stroke-dashoffset="-55" transform="rotate(-90 18 18)"/>
+              </svg>
+              <div class="donut-legend">
+                <div class="dl-item"><div class="dl-dot" style="background:#1a3a5c"></div>3 ثانوي — 35%</div>
+                <div class="dl-item"><div class="dl-dot" style="background:#0ea5e9"></div>2 ثانوي — 25%</div>
+                <div class="dl-item"><div class="dl-dot" style="background:#ef4444"></div>1 ثانوي — 20%</div>
+                <div class="dl-item"><div class="dl-dot" style="background:#10b981"></div>باقي — 20%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP ABSENTEES -->
+      <div class="section-pad" style="padding-top:0">
+        <div class="card">
+          <div class="card-header" data-k="ta">أكثر التلاميذ غياباً</div>
+          <div class="list-row">
+            <div class="lr-icon av-orange">أع</div>
+            <div class="lr-info"><div class="lr-name">أحمد العمراني</div><div class="lr-sub">3 ثانوي أ</div></div>
+            <div class="lr-right"><span class="fw-700 red fs-12">12 غياب</span><span class="badge bd-er" data-k="cr">حرج</span></div>
+          </div>
+          <div class="list-row">
+            <div class="lr-icon av-pink">فب</div>
+            <div class="lr-info"><div class="lr-name">فاطمة البكري</div><div class="lr-sub">2 ثانوي ب</div></div>
+            <div class="lr-right"><span class="fw-700 amber fs-12">8 غيابات</span><span class="badge bd-wa" data-k="wn">تحذير</span></div>
+          </div>
+          <div class="list-row">
+            <div class="lr-icon av-teal">يم</div>
+            <div class="lr-info"><div class="lr-name">يوسف المنصوري</div><div class="lr-sub">1 ثانوي ج</div></div>
+            <div class="lr-right"><span class="fw-700 amber fs-12">6 غيابات</span><span class="badge bd-wa" data-k="wn">تحذير</span></div>
+          </div>
+          <div class="list-row">
+            <div class="lr-icon av-purple">سح</div>
+            <div class="lr-info"><div class="lr-name">سلمى الحسناوي</div><div class="lr-sub">3 ثانوي ب</div></div>
+            <div class="lr-right"><span class="fw-700 blue fs-12">4 غيابات</span><span class="badge bd-in" data-k="nm">عادي</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY TAB -->
+    <div class="tab-panel" id="dir-daily">
+      <div class="section-pad">
+        <div class="card">
+          <div class="card-header"><span data-k="dlh">غياب اليوم</span> <span class="badge bd-er">34 تلميذ</span></div>
+          <div class="list-row">
+            <div class="lr-icon av-orange">أع</div>
+            <div class="lr-info"><div class="lr-name">أحمد العمراني</div><div class="lr-sub">3أ · <span data-k="mx">الرياضيات</span> · 08:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+          <div class="list-row">
+            <div class="lr-icon av-pink">مص</div>
+            <div class="lr-info"><div class="lr-name">مريم الصافي</div><div class="lr-sub">2ب · <span data-k="ax">العربية</span> · 09:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+          <div class="list-row">
+            <div class="lr-icon av-teal">عز</div>
+            <div class="lr-info"><div class="lr-name">عمر الزايدي</div><div class="lr-sub">1ج · <span data-k="px">الفيزياء</span> · 10:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+          <div class="list-row">
+            <div class="lr-icon av-purple">آب</div>
+            <div class="lr-info"><div class="lr-name">آية بنعلي</div><div class="lr-sub">3ب · <span data-k="ex">الإنجليزية</span> · 11:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEKLY TAB -->
+    <div class="tab-panel" id="dir-weekly">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sn red">156</div><div class="sl" data-k="wt">إجمالي الأسبوع</div></div>
+        <div class="stat-card"><div class="sn blue">31</div><div class="sl" data-k="wa2">معدل يومي</div></div>
+        <div class="stat-card"><div class="sn amber">12</div><div class="sl">حالات متكررة</div></div>
+        <div class="stat-card"><div class="sn green">94%</div><div class="sl" data-k="wr">الحضور</div></div>
+      </div>
+      <div class="section-pad" style="padding-top:0">
+        <div class="card">
+          <div class="card-header" data-k="wdet">تفاصيل الأسبوع</div>
+          <div class="list-row"><div style="flex:1;font-size:13px" data-k="mon">الاثنين</div><div class="fw-700">28</div><div style="width:60px;margin-right:.5rem"><div class="prog-bar"><div class="prog-fill" style="width:62%;background:var(--pl)"></div></div></div><div class="fs-11 color-mt">3.3%</div></div>
+          <div class="list-row"><div style="flex:1;font-size:13px" data-k="tue">الثلاثاء</div><div class="fw-700">45</div><div style="width:60px;margin-right:.5rem"><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--er)"></div></div></div><div class="fs-11 color-mt">5.3%</div></div>
+          <div class="list-row"><div style="flex:1;font-size:13px" data-k="wed">الأربعاء</div><div class="fw-700">22</div><div style="width:60px;margin-right:.5rem"><div class="prog-bar"><div class="prog-fill" style="width:49%;background:var(--ok)"></div></div></div><div class="fs-11 color-mt">2.6%</div></div>
+          <div class="list-row"><div style="flex:1;font-size:13px" data-k="thu">الخميس</div><div class="fw-700">38</div><div style="width:60px;margin-right:.5rem"><div class="prog-bar"><div class="prog-fill" style="width:84%;background:var(--wa)"></div></div></div><div class="fs-11 color-mt">4.5%</div></div>
+          <div class="list-row"><div style="flex:1;font-size:13px" data-k="fri">الجمعة</div><div class="fw-700">19</div><div style="width:60px;margin-right:.5rem"><div class="prog-bar"><div class="prog-fill" style="width:42%;background:var(--ok)"></div></div></div><div class="fs-11 color-mt">2.2%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONTHLY TAB -->
+    <div class="tab-panel" id="dir-monthly">
+      <div class="section-pad">
+        <div class="card">
+          <div class="card-header">مخطط الأشهر</div>
+          <div class="card-body">
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar-val">120</div><div class="bar" style="height:48px"></div><div class="bar-lbl">شت</div></div>
+              <div class="bar-wrap"><div class="bar-val">145</div><div class="bar" style="height:58px"></div><div class="bar-lbl">أكت</div></div>
+              <div class="bar-wrap"><div class="bar-val">98</div><div class="bar" style="height:39px;background:var(--ok)"></div><div class="bar-lbl">نون</div></div>
+              <div class="bar-wrap"><div class="bar-val">200</div><div class="bar" style="height:80px;background:var(--er)"></div><div class="bar-lbl">يناير</div></div>
+              <div class="bar-wrap"><div class="bar-val">130</div><div class="bar" style="height:52px"></div><div class="bar-lbl">فبر</div></div>
+              <div class="bar-wrap"><div class="bar-val">110</div><div class="bar" style="height:44px"></div><div class="bar-lbl">مارس</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-pad" style="padding-top:0">
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--r-lg);padding:1rem;text-align:center">
+          <div style="font-size:13px;font-weight:700;color:#15803d">🎯 الهدف: تخفيض الهدر بـ 40%</div>
+          <div style="font-size:11px;color:#166534;margin-top:.3rem">من خلال التدخل المبكر والتواصل الفعّال مع الأسرة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="dirTab('stats',null);setActiveNav(this)">
+      <div class="ni">📊</div><div class="nl" data-k="sb1">إحصائيات</div>
+    </button>
+    <button class="nav-item" onclick="dirTab('daily',null);setActiveNav(this)">
+      <div class="ni">📋</div><div class="nl" data-k="sb2">اليومي</div>
+    </button>
+    <button class="nav-item" onclick="dirTab('weekly',null);setActiveNav(this)">
+      <div class="ni">📅</div><div class="nl" data-k="sb3">الأسبوعي</div>
+    </button>
+    <button class="nav-item" onclick="goto('chat-dir')">
+      <div class="ni">🤖</div><div class="nl" data-k="sb4">شات بوت</div>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 4: CHATBOT
+═══════════════════════════════════ -->
+<div class="screen" id="screen-chat-dir">
+  <div class="topbar">
+    <button class="tb-back" onclick="history.back();goto('director')">‹</button>
+    <div class="topbar-title" data-k="chtit">المساعد الذكي</div>
+    <div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+    <div class="quick-asks">
+      <button class="qa-btn" onclick="qa(0)" data-k="q1">غياب اليوم</button>
+      <button class="qa-btn" onclick="qa(1)" data-k="q2">أكثر غياباً</button>
+      <button class="qa-btn" onclick="qa(2)" data-k="q3">نسبة الحضور</button>
+      <button class="qa-btn" onclick="qa(3)">إحصائيات الأسبوع</button>
+    </div>
+    <div class="chat-messages" id="cmsg">
+      <div class="msg bot">
+        <div class="msg-av">🤖</div>
+        <div class="msg-bubble" data-k="chw">مرحباً! اسألني عن بيانات الغياب أو إحصائيات التلاميذ.</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chinp" onkeydown="if(event.key==='Enter')sch()" data-k="chip"/>
+      <button class="chat-send" onclick="sch()" data-k="chs">إرسال</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 5: TEACHER DASHBOARD
+═══════════════════════════════════ -->
+<div class="screen" id="screen-teacher">
+  <div class="topbar">
+    <button class="tb-back" onclick="goto('login')">‹</button>
+    <div class="topbar-title" data-k="tetit">تسجيل الغياب</div>
+    <div></div>
+  </div>
+  <div class="scroll">
+    <div class="section-pad">
+      <div class="card">
+        <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><div class="fs-11 color-mt" data-k="tcl">القسم</div><div class="fw-700">3 ثانوي أ</div></div>
+          <div><div class="fs-11 color-mt" data-k="tsb2">المادة</div><div class="fw-700" data-k="mx">الرياضيات</div></div>
+          <div><div class="fs-11 color-mt" data-k="tdt">التاريخ</div><div class="fw-700" id="tdate">—</div></div>
+          <div><div class="fs-11 color-mt" data-k="ttm">الوقت</div><div class="fw-700" id="ttime">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-pad" style="padding-top:0">
+      <div class="card">
+        <div class="card-header">
+          <span data-k="sbst">التلاميذ</span>
+          <span class="badge bd-in" id="acnt">0 <span data-k="abl">غائب</span></span>
+        </div>
+        <div id="stlist"></div>
+        <div style="padding:1rem">
+          <button class="btn btn-dark" onclick="sndabs()" data-k="snd">📤 إرسال الغياب للإدارة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 6: PARENT DASHBOARD
+═══════════════════════════════════ -->
+<div class="screen" id="screen-parent">
+  <div class="topbar">
+    <button class="tb-back" onclick="goto('login')">‹</button>
+    <div class="topbar-title">أحمد العمراني</div>
+    <div></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-item active" onclick="parTab('sched',this)" data-k="pbs">التوقيت</button>
+    <button class="tab-item" onclick="parTab('abs',this)" data-k="pba">الغيابات</button>
+    <button class="tab-item" onclick="parTab('nots',this)" data-k="pbn">الإشعارات</button>
+  </div>
+  <div class="scroll">
+
+    <!-- TIMETABLE -->
+    <div class="tab-panel active" id="par-sched">
+      <div class="section-pad">
+        <div class="timetable">
+          <div class="tgc tg-hdr" data-k="thhr">الوقت</div>
+          <div class="tgc tg-hdr" data-k="mon">الاثنين</div>
+          <div class="tgc tg-hdr" data-k="tue">الثلاثاء</div>
+          <div class="tgc tg-hdr" data-k="wed">الأربعاء</div>
+          <div class="tgc tg-hdr" data-k="thu">الخميس</div>
+          <div class="tgc tg-hdr" data-k="fri">الجمعة</div>
+          <div class="tgc tg-time">08-09</div>
+          <div class="tgc tg-sub tg-abs" data-k="mx">رياض ✗</div>
+          <div class="tgc tg-sub" data-k="ax">عربية</div>
+          <div class="tgc tg-sub" data-k="px">فيزياء</div>
+          <div class="tgc tg-sub" data-k="ex">إنجلز</div>
+          <div class="tgc tg-sub" data-k="hx">تاريخ</div>
+          <div class="tgc tg-time">09-10</div>
+          <div class="tgc tg-sub" data-k="ax">عربية</div>
+          <div class="tgc tg-sub" data-k="px">فيزياء</div>
+          <div class="tgc tg-sub" data-k="mx">رياض</div>
+          <div class="tgc tg-sub tg-abs" data-k="ax">عربية ✗</div>
+          <div class="tgc tg-sub" data-k="px">فيزياء</div>
+          <div class="tgc tg-time">10-11</div>
+          <div class="tgc tg-sub" data-k="px">فيزياء</div>
+          <div class="tgc tg-sub" data-k="ex">إنجلز</div>
+          <div class="tgc tg-sub" data-k="hx">تاريخ</div>
+          <div class="tgc tg-sub" data-k="mx">رياض</div>
+          <div class="tgc tg-sub" data-k="ax">عربية</div>
+          <div class="tgc tg-time">11-12</div>
+          <div class="tgc tg-sub" data-k="hx">تاريخ</div>
+          <div class="tgc tg-sub" data-k="mx">رياض</div>
+          <div class="tgc tg-sub" data-k="ex">إنجلز</div>
+          <div class="tgc tg-sub" data-k="px">فيزياء</div>
+          <div class="tgc tg-sub" data-k="mx">رياض</div>
+        </div>
+        <p style="font-size:10px;color:var(--er);margin-top:.4rem" data-k="aleg">✗ الخلايا الحمراء = غياب ابنك</p>
+      </div>
+    </div>
+
+    <!-- ABSENCES -->
+    <div class="tab-panel" id="par-abs">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sn red">12</div><div class="sl" data-k="pa1">إجمالي</div></div>
+        <div class="stat-card"><div class="sn amber">5</div><div class="sl" data-k="pa2">هذا الأسبوع</div></div>
+        <div class="stat-card"><div class="sn green">78%</div><div class="sl" data-k="pa3">الحضور</div></div>
+        <div class="stat-card" style="grid-column:span 1">
+          <div class="prog-bar" style="margin-bottom:.3rem"><div class="prog-fill" style="width:78%;background:var(--ok)"></div></div>
+          <div class="fs-11 color-mt">معدل الحضور</div>
+        </div>
+      </div>
+      <div class="section-pad" style="padding-top:0">
+        <div class="card">
+          <div class="card-header">
+            <span data-k="par">سجل الغيابات</span>
+            <button class="tts-btn" onclick="spk('abs')">🔊 <span data-k="lst">استماع</span></button>
+          </div>
+          <div class="list-row">
+            <div class="lr-info"><div class="lr-name" data-k="mx">الرياضيات</div><div class="lr-sub">18/11 · <span data-k="mon">الاثنين</span> · 08:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+          <div class="list-row">
+            <div class="lr-info"><div class="lr-name" data-k="ax">العربية</div><div class="lr-sub">17/11 · <span data-k="tue">الثلاثاء</span> · 09:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+          <div class="list-row">
+            <div class="lr-info"><div class="lr-name" data-k="px">الفيزياء</div><div class="lr-sub">14/11 · <span data-k="thu">الخميس</span> · 10:00</div></div>
+            <span class="badge bd-er" data-k="abl">غائب</span>
+          </div>
+          <div class="list-row">
+            <div class="lr-info"><div class="lr-name" data-k="ex">الإنجليزية</div><div class="lr-sub">12/11 · <span data-k="tue">الثلاثاء</span> · 11:00</div></div>
+            <span class="badge bd-wa" data-k="lat">تأخر</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="tab-panel" id="par-nots">
+      <div class="section-pad">
+        <div class="notif-item">
+          <div class="notif-header">
+            <div class="notif-title" data-k="n1t">🔴 غياب في مادة الرياضيات</div>
+            <button class="tts-btn" onclick="spk('n1')">🔊</button>
+          </div>
+          <div class="notif-body" id="n1b" data-k="n1b">تغيب ابنك أحمد عن حصة الرياضيات اليوم الساعة 08:00 صباحاً</div>
+          <div class="notif-time" data-k="n1tm">منذ ساعتين</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-header">
+            <div class="notif-title" data-k="n2t">🟡 تنبيه: تكرار الغياب</div>
+            <button class="tts-btn" onclick="spk('n2')">🔊</button>
+          </div>
+          <div class="notif-body" id="n2b" data-k="n2b">يعاني ابنك أحمد من تكرار الغياب. يرجى التواصل مع الإدارة.</div>
+          <div class="notif-time" data-k="n2tm">أمس</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-header">
+            <div class="notif-title">🟢 تذكير: اجتماع الآباء</div>
+          </div>
+          <div class="notif-body">يُذكّركم بالاجتماع الدوري مع الأساتذة يوم الجمعة القادم الساعة 10:00</div>
+          <div class="notif-time">قبل يومين</div>
+        </div>
+        <div style="text-align:center;margin-top:1rem">
+          <button class="tts-btn" style="font-size:13px;padding:10px 20px;display:inline-flex;margin:auto" onclick="spk('all')">🔊 <span data-k="lsta">قراءة جميع الإشعارات</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="parTab('sched',null);setActiveNav(this)">
+      <div class="ni">📅</div><div class="nl" data-k="pbs">التوقيت</div>
+    </button>
+    <button class="nav-item" onclick="parTab('abs',null);setActiveNav(this)">
+      <div class="ni">📋</div><div class="nl" data-k="pba">الغيابات</div>
+    </button>
+    <button class="nav-item" onclick="parTab('nots',null);setActiveNav(this)">
+      <div class="ni">🔔</div><div class="nl" data-k="pbn">الإشعارات</div>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SCREEN 7: DROPOUT INFO
+═══════════════════════════════════ -->
+<div class="screen" id="screen-dropout">
+  <div class="topbar">
+    <button class="tb-back" onclick="goto('landing')">‹</button>
+    <div class="topbar-title" data-k="dt">الهدر المدرسي</div>
+    <div></div>
+  </div>
+  <div class="scroll no-nav">
+    <div class="section-pad">
+      <div class="dropout-alert">
+        <div style="font-size:14px;font-weight:800;color:#991b1b;margin-bottom:.3rem" data-k="dat">⚠️ أرقام مثيرة للقلق</div>
+        <p style="font-size:12px;color:#7f1d1d;line-height:1.6" data-k="dap">يُعدّ الهدر المدرسي أحد أبرز التحديات التي تواجه المنظومة التعليمية المغربية.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="big-stat"><div class="bn red">300k</div><div class="bl" data-k="ds1">تلميذ يتركون المدرسة سنوياً</div></div>
+        <div class="big-stat"><div class="bn amber">39%</div><div class="bl" data-k="ds2">نسبة الهدر في العالم القروي</div></div>
+        <div class="big-stat"><div class="bn red">14%</div><div class="bl" data-k="ds3">نسبة الهدر في المدن</div></div>
+        <div class="big-stat"><div class="bn blue">60%</div><div class="bl" data-k="ds4">من الهدر يسبقه غياب متكرر</div></div>
+      </div>
+    </div>
+
+    <div class="section-title" data-k="dct">أبرز أسباب الهدر</div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon bg-red">😔</div><h3 data-k="c1t">الغياب المتكرر</h3><p data-k="c1p">غيابات تتصاعد دون تدخل مبكر</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fff7ed">📉</div><h3 data-k="c2t">ضعف التواصل</h3><p data-k="c2p">الآباء يعلمون متأخراً جداً</p></div>
+      <div class="feat-card"><div class="feat-icon bg-green">🏚️</div><h3 data-k="c3t">الهشاشة الاجتماعية</h3><p data-k="c3p">ظروف اقتصادية صعبة</p></div>
+      <div class="feat-card"><div class="feat-icon bg-blue">👁️</div><h3 data-k="c4t">ضعف الرقابة</h3><p data-k="c4p">غياب أنظمة رقمية فعّالة</p></div>
+    </div>
+
+    <div class="section-pad" style="padding-top:0">
+      <div class="solution-box">
+        <div style="font-size:16px;font-weight:800;color:#fff;text-align:center;margin-bottom:1rem" data-k="grt">كيف تحارب غيابي الهدر؟</div>
+        <div class="sol-card"><div class="sol-card-icon">⚡</div><h4 data-k="h1t">رصد فوري للغياب</h4><p data-k="h1p">تسجيل لحظي وإرسال فوري للإدارة وولي الأمر</p></div>
+        <div class="sol-card"><div class="sol-card-icon">📊</div><h4 data-k="h2t">تحليل الأنماط</h4><p data-k="h2p">كشف مبكر عن الغياب المتكرر بمخططات تحذيرية</p></div>
+        <div class="sol-card"><div class="sol-card-icon">🔔</div><h4 data-k="h3t">إشعار الأسرة</h4><p data-k="h3p">إشعارات مع قراءة صوتية لضمان وصول المعلومة</p></div>
+        <div class="sol-card" style="margin-bottom:0"><div class="sol-card-icon">📋</div><h4 data-k="h4t">تقارير دورية</h4><p data-k="h4p">تقارير أسبوعية وشهرية لقرارات استباقية</p></div>
+      </div>
+    </div>
+    <div class="section-pad">
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--r-lg);padding:1.2rem;text-align:center">
+        <div style="font-size:18px;font-weight:900;color:#15803d" data-k="imt">🎯 الهدف: تخفيض الهدر بـ 40%</div>
+        <div style="font-size:12px;color:#166534;margin-top:.4rem;line-height:1.6" data-k="imp">من خلال التدخل المبكر والتواصل الفعّال بين المدرسة والأسرة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const T={
+ar:{dir:'rtl',hb:'🎓 منصة رقمية لإدارة الحضور والغياب',h1:'رقّم <span>الحضور</span><br>وانتهى الأمر',hp:'منصة غيابي تربط المدرسة بالأستاذ وولي الأمر في نظام واحد ذكي وسريع وشفاف',hb1:'دخول للمنصة',hb2:'تعرف على المؤسس',s1:'مدرسة موثوقة',s2:'رضا المستخدمين',s3:'توفير في الوقت',s4:'متاح دائماً',ft:'لماذا غيابي؟',f1t:'إحصائيات فورية',f1p:'بيانات يومية وأسبوعية وشهرية',f2t:'تسجيل سريع',f2p:'ثوانٍ لتسجيل كامل الغياب',f3t:'إشعارات فورية',f3p:'ولي الأمر يعلم فوراً',f4t:'شات بوت ذكي',f4p:'بحث ذكي في البيانات',f5t:'أمان وخصوصية',f5p:'بيانات محمية ومشفرة',f6t:'واجهة سهلة',f6p:'صوتي للآباء الأميين',rt:'اختر دورك وابدأ',r1t:'مدير المدرسة',r1p:'إحصائيات، لوائح الغياب، وشات بوت ذكي',r2t:'الأستاذ',r2p:'تسجيل الغياب بنقرة وإرساله فوراً',r3t:'ولي الأمر',r3p:'استعمال الزمان وإشعارات صوتية',ftx:'مبادرة السيد يوسف الراحل من مدينة السمارة',nf:'المؤسس',fn:'السيد يوسف الراحل',fc:'السمارة، المغرب',fa:'',fb1:'السيد يوسف الراحل شاب مغربي من مدينة السمارة، مهتم بالعمل المجتمعي وخدمة الشباب.',lt:'تسجيل الدخول',lw:'مرحباً بك في غيابي',lsub:'اختر دورك وأدخل بياناتك',lr:'الدور',lem:'البريد الإلكتروني',lpw:'كلمة المرور',lb:'دخول المنصة →',od:'مدير المدرسة',ot:'الأستاذ',op:'ولي الأمر',nh:'الرئيسية',nd:'الهدر المدرسي',sb1:'إحصائيات',sb2:'اليومي',sb3:'الأسبوعي',sb4:'شات بوت',dstit:'📊 لوحة المدير',d1:'إجمالي التلاميذ',d2:'غياب اليوم',d3:'غياب الأسبوع',d4:'نسبة الحضور',cw:'غياب الأسبوع',cc:'توزيع حسب القسم',ta:'أكثر التلاميذ غياباً',dlh:'غياب اليوم',wt:'إجمالي الأسبوع',wa2:'معدل يومي',wr:'الحضور',wdet:'تفاصيل الأسبوع',mon:'الاثنين',tue:'الثلاثاء',wed:'الأربعاء',thu:'الخميس',fri:'الجمعة',chtit:'المساعد الذكي',chh:'شات بوت غيابي',chw:'مرحباً! اسألني عن بيانات الغياب.',chs:'إرسال',chip:'اكتب سؤالك...',q1:'غياب اليوم',q2:'أكثر غياباً',q3:'نسبة الحضور',tetit:'تسجيل الغياب',tcl:'القسم',tsb2:'المادة',tdt:'التاريخ',ttm:'الوقت',sbst:'التلاميذ',abl:'غائب',snd:'📤 إرسال الغياب للإدارة',pbs:'التوقيت',pba:'الغيابات',pbn:'الإشعارات',thhr:'الوقت',mon:'الاثنين',tue:'الثلاثاء',wed:'الأربعاء',thu:'الخميس',fri:'الجمعة',mx:'الرياضيات',ax:'العربية',px:'الفيزياء',ex:'الإنجليزية',hx:'التاريخ',aleg:'✗ الخلايا الحمراء = غياب ابنك',pa1:'إجمالي',pa2:'هذا الأسبوع',pa3:'الحضور',par:'سجل الغيابات',lst:'استماع',lat:'تأخر',n1t:'🔴 غياب في مادة الرياضيات',n1b:'تغيب ابنك أحمد عن حصة الرياضيات اليوم الساعة 08:00 صباحاً',n1tm:'منذ ساعتين',n2t:'🟡 تنبيه: تكرار الغياب',n2b:'يعاني ابنك أحمد من تكرار الغياب. يرجى التواصل مع الإدارة.',n2tm:'أمس',lsta:'قراءة جميع الإشعارات',dt:'الهدر المدرسي',dat:'⚠️ أرقام مثيرة للقلق',dap:'يُعدّ الهدر المدرسي أحد أبرز التحديات التي تواجه المنظومة التعليمية المغربية.',ds1:'تلميذ يتركون المدرسة سنوياً',ds2:'نسبة الهدر في العالم القروي',ds3:'نسبة الهدر في المدن',ds4:'من الهدر يسبقه غياب متكرر',dct:'أبرز أسباب الهدر',c1t:'الغياب المتكرر',c1p:'غيابات تتصاعد دون تدخل مبكر',c2t:'ضعف التواصل',c2p:'الآباء يعلمون متأخراً جداً',c3t:'الهشاشة الاجتماعية',c3p:'ظروف اقتصادية صعبة',c4t:'ضعف الرقابة',c4p:'غياب أنظمة رقمية فعّالة',grt:'كيف تحارب غيابي الهدر؟',h1t:'رصد فوري',h1p:'تسجيل لحظي وإرسال فوري',h2t:'تحليل الأنماط',h2p:'كشف مبكر بمخططات تحذيرية',h3t:'إشعار الأسرة',h3p:'إشعارات مع قراءة صوتية',h4t:'تقارير دورية',h4p:'تقارير لقرارات استباقية',imt:'🎯 الهدف: تخفيض الهدر بـ 40%',imp:'من خلال التدخل المبكر والتواصل الفعّال',cr:'حرج',wn:'تحذير',nm:'عادي',dy1:'إث',dy2:'ثل',dy3:'أر',dy4:'خم',dy5:'جم',ntok:'تم إرسال الغياب للإدارة بنجاح',prs:'حاضر',chl:'ar-MA',sub_title:'الاشتراك السنوي',sub_lbl:'اشتراك سنوي شامل',sub_year:'/ سنة',sub_free:'تجربة مجانية 30 يوماً',sub_includes:'ما يشمله الاشتراك',sub_i1:'لوحة تحكم المدير الكاملة',sub_i1s:'إحصائيات + تقارير + شات بوت',sub_i2:'واجهة الأستاذ',sub_i2s:'تسجيل وإرسال الغياب فوري',sub_i3:'واجهة ولي الأمر',sub_i3s:'توقيت + إشعارات صوتية',sub_i4:'شات بوت ذكي غير محدود',sub_i4s:'بحث فوري في أي بيانات',sub_i5:'إشعارات غير محدودة',sub_i5s:'تنبيهات فورية لجميع الأدوار',sub_i6:'دعم تقني على مدار السنة',sub_f1:'جميع لوحات التحكم: مدير، أستاذ، ولي الأمر',sub_f2:'إشعارات فورية غير محدودة',sub_f3:'شات بوت ذكي + تقارير شاملة',sub_f4:'دعم تقني مباشر على مدار السنة',sub_btn:'اشترك الآن ←',sub_order_email:'اطلب الاشتراك عبر البريد',sub_order_phone:'اتصل: +212 698 813 057',sub_note:'للتواصل والاستفسار حول الاشتراك',sub_cta:'اشترك بـ 350 درهم / سنة',no_account:'ليس لديك حساب بعد؟',sup_title:'التواصل والدعم',sup_email_lbl:'البريد الإلكتروني',sup_phone_lbl:'الهاتف / واتساب'},
+fr:{dir:'ltr',hb:'🎓 Gestion numérique des absences scolaires',h1:'Numérisez <span>les absences</span>,<br>c\'est simple',hp:'GHYABI connecte l\'école, l\'enseignant et les parents dans un système unique.',hb1:'Accéder',hb2:'Le fondateur',s1:'Écoles partenaires',s2:'Satisfaction',s3:'Gain de temps',s4:'Disponible',ft:'Pourquoi GHYABI ?',f1t:'Stats instantanées',f1p:'Données quotidiennes et hebdomadaires',f2t:'Saisie rapide',f2p:'Quelques secondes suffisent',f3t:'Notifications',f3p:'Parents alertés immédiatement',f4t:'Chatbot IA',f4p:'Recherche intelligente de données',f5t:'Sécurité',f5p:'Données protégées et chiffrées',f6t:'Interface simple',f6p:'Lecture vocale pour les parents',rt:'Choisissez votre rôle',r1t:'Directeur',r1p:'Statistiques, listes d\'absences, chatbot',r2t:'Enseignant',r2p:'Saisie en un clic et envoi immédiat',r3t:'Parent',r3p:'Emploi du temps et notifications vocales',ftx:'Initiative de M. Youssef Errahel, Smara',nf:'Fondateur',fn:'M. Youssef Errahel',fc:'Smara, Maroc',fa:'',fb1:'M. Youssef Errahel est un jeune marocain de Smara, passionné par l\'action communautaire.',lt:'Connexion',lw:'Bienvenue sur GHYABI',lsub:'Sélectionnez votre rôle',lr:'Rôle',lem:'Adresse e-mail',lpw:'Mot de passe',lb:'Accéder →',od:'Directeur',ot:'Enseignant',op:'Parent',nh:'Accueil',nd:'Décrochage',sb1:'Stats',sb2:'Quotidien',sb3:'Hebdo',sb4:'Chatbot',dstit:'📊 Tableau de bord',d1:'Total élèves',d2:'Absences aujourd\'hui',d3:'Absences semaine',d4:'Taux présence',cw:'Absences semaine',cc:'Par classe',ta:'Élèves les plus absents',dlh:'Absences aujourd\'hui',wt:'Total semaine',wa2:'Moy. journalier',wr:'Présence',wdet:'Détail semaine',mon:'Lundi',tue:'Mardi',wed:'Mercredi',thu:'Jeudi',fri:'Vendredi',chtit:'Assistant IA',chh:'Chatbot GHYABI',chw:'Bonjour ! Posez vos questions sur les absences.',chs:'Envoyer',chip:'Votre question...',q1:'Absences du jour',q2:'Plus absent',q3:'Taux présence',tetit:'Saisie absences',tcl:'Classe',tsb2:'Matière',tdt:'Date',ttm:'Heure',sbst:'Élèves',abl:'Absent(e)',snd:'📤 Envoyer à l\'administration',pbs:'Emploi du temps',pba:'Absences',pbn:'Notifications',thhr:'Heure',mx:'Mathématiques',ax:'Arabe',px:'Physique',ex:'Anglais',hx:'Histoire',aleg:'✗ Cellules rouges = absence de votre enfant',pa1:'Total',pa2:'Cette semaine',pa3:'Présence',par:'Historique',lst:'Écouter',lat:'Retard',n1t:'🔴 Absent en Mathématiques',n1b:'Ahmed était absent en Mathématiques ce matin à 08h00',n1tm:'Il y a 2h',n2t:'🟡 Alerte: absences répétées',n2b:'Ahmed présente des absences répétées. Veuillez contacter l\'administration.',n2tm:'Hier',lsta:'Lire toutes les notifications',dt:'Décrochage scolaire',dat:'⚠️ Chiffres alarmants',dap:'Le décrochage est l\'un des défis majeurs du système éducatif marocain.',ds1:'élèves quittent l\'école/an',ds2:'taux d\'abandon rural',ds3:'taux d\'abandon urbain',ds4:'du décrochage précédé d\'absences',dct:'Causes principales',c1t:'Absences répétées',c1p:'S\'accumulent sans intervention',c2t:'Manque de communication',c2p:'Parents informés trop tard',c3t:'Fragilité sociale',c3p:'Difficultés économiques',c4t:'Absence de suivi',c4p:'Pas de système numérique',grt:'Comment GHYABI agit ?',h1t:'Suivi temps réel',h1p:'Enregistrement et envoi immédiat',h2t:'Analyse comportement',h2p:'Détection précoce des risques',h3t:'Alerte famille',h3p:'Notifications avec lecture vocale',h4t:'Rapports périodiques',h4p:'Rapports pour décisions anticipées',imt:'🎯 Objectif : -40% de décrochage',imp:'Par une intervention précoce et efficace',cr:'Critique',wn:'Alerte',nm:'Normal',dy1:'Lu',dy2:'Ma',dy3:'Me',dy4:'Je',dy5:'Ve',ntok:'Absences envoyées avec succès',prs:'Présent(e)',chl:'fr-FR',sub_title:'Abonnement annuel',sub_lbl:'Abonnement annuel complet',sub_year:'/ an',sub_free:'Essai gratuit 30 jours',sub_includes:'Ce qui est inclus',sub_i1:'Tableau de bord directeur',sub_i1s:'Stats + rapports + chatbot',sub_i2:'Interface enseignant',sub_i2s:'Saisie et envoi instantanés',sub_i3:'Interface parent',sub_i3s:'Emploi du temps + notifications',sub_i4:'Chatbot IA illimité',sub_i4s:'Recherche instantanée de données',sub_i5:'Notifications illimitées',sub_i5s:'Alertes en temps réel',sub_i6:'Support technique toute l\'année',sub_f1:'Tous les tableaux de bord',sub_f2:'Notifications illimitées',sub_f3:'Chatbot IA + rapports complets',sub_f4:'Support technique direct',sub_btn:'S\'abonner →',sub_order_email:'Commander par e-mail',sub_order_phone:'Appeler: +212 698 813 057',sub_note:'Pour toute question sur l\'abonnement',sub_cta:'S\'abonner 350 DH / an',no_account:'Pas encore de compte?',sup_title:'Contact & Support',sup_email_lbl:'E-mail',sup_phone_lbl:'Téléphone / WhatsApp'},
+en:{dir:'ltr',hb:'🎓 Digital school attendance management',h1:'Track <span>Attendance</span><br>Digitally',hp:'GHYABI connects school, teacher and parents in one smart transparent system.',hb1:'Access Platform',hb2:'Meet Founder',s1:'Trusted schools',s2:'Satisfaction',s3:'Time saved',s4:'Available',ft:'Why GHYABI?',f1t:'Instant stats',f1p:'Daily, weekly, monthly data',f2t:'Fast recording',f2p:'Seconds to log all absences',f3t:'Instant alerts',f3p:'Parents notified immediately',f4t:'AI chatbot',f4p:'Smart data search',f5t:'Security',f5p:'Protected & encrypted data',f6t:'Easy UI',f6p:'Voice for illiterate parents',rt:'Choose Your Role',r1t:'Principal',r1p:'Stats, absence lists, AI chatbot',r2t:'Teacher',r2p:'One-click recording and submission',r3t:'Parent',r3p:'Timetable and voice notifications',ftx:'Initiative by Youssef Errahel, Smara',nf:'Founder',fn:'Mr. Youssef Errahel',fc:'Smara, Morocco',fa:'',fb1:'Mr. Youssef Errahel is a young Moroccan from Smara, passionate about community action.',lt:'Login',lw:'Welcome to GHYABI',lsub:'Select your role and sign in',lr:'Role',lem:'Email address',lpw:'Password',lb:'Access Platform →',od:'Principal',ot:'Teacher',op:'Parent',nh:'Home',nd:'School Dropout',sb1:'Stats',sb2:'Daily',sb3:'Weekly',sb4:'Chatbot',dstit:'📊 Director Dashboard',d1:'Total Students',d2:'Today\'s Absences',d3:'Weekly Absences',d4:'Attendance Rate',cw:'Weekly Absences',cc:'By Class',ta:'Most Absent Students',dlh:'Today\'s Absences',wt:'Week Total',wa2:'Daily Average',wr:'Attendance',wdet:'Weekly Breakdown',mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',chtit:'AI Assistant',chh:'GHYABI Chatbot',chw:'Hello! Ask me anything about attendance data.',chs:'Send',chip:'Type your question...',q1:'Today\'s absences',q2:'Most absent',q3:'Attendance rate',tetit:'Record Absences',tcl:'Class',tsb2:'Subject',tdt:'Date',ttm:'Time',sbst:'Students',abl:'Absent',snd:'📤 Send to Administration',pbs:'Timetable',pba:'Absences',pbn:'Notifications',thhr:'Time',mx:'Mathematics',ax:'Arabic',px:'Physics',ex:'English',hx:'History',aleg:'✗ Red cells = your child\'s absences',pa1:'Total',pa2:'This Week',pa3:'Attendance',par:'Absence Record',lst:'Listen',lat:'Late',n1t:'🔴 Absent in Mathematics',n1b:'Ahmed was absent from Math class today at 08:00 AM',n1tm:'2 hours ago',n2t:'🟡 Alert: Repeated absences',n2b:'Ahmed has repeated absences. Please contact the administration.',n2tm:'Yesterday',lsta:'Read all notifications',dt:'School Dropout',dat:'⚠️ Alarming figures',dap:'School dropout is one of Morocco\'s biggest educational challenges.',ds1:'students leave school each year',ds2:'rural dropout rate',ds3:'urban dropout rate',ds4:'dropout preceded by absences',dct:'Main causes',c1t:'Repeated absences',c1p:'Escalate without intervention',c2t:'Poor communication',c2p:'Parents notified too late',c3t:'Social fragility',c3p:'Economic difficulties',c4t:'No digital monitoring',c4p:'No tracking systems exist',grt:'How GHYABI fights dropout',h1t:'Real-time monitoring',h1p:'Instant recording and notification',h2t:'Pattern analysis',h2p:'Early detection of at-risk students',h3t:'Family alert',h3p:'Notifications with voice reading',h4t:'Regular reports',h4p:'Data-driven proactive decisions',imt:'🎯 Goal: reduce dropout by 40%',imp:'Through early intervention and communication',cr:'Critical',wn:'Warning',nm:'Normal',dy1:'Mon',dy2:'Tue',dy3:'Wed',dy4:'Thu',dy5:'Fri',ntok:'Absences sent successfully',prs:'Present',chl:'en-US',sub_title:'Annual Subscription',sub_lbl:'Full annual plan',sub_year:'/ year',sub_free:'30-day free trial',sub_includes:'What\'s included',sub_i1:'Full director dashboard',sub_i1s:'Stats + reports + chatbot',sub_i2:'Teacher interface',sub_i2s:'Instant recording and submission',sub_i3:'Parent interface',sub_i3s:'Timetable + voice notifications',sub_i4:'Unlimited AI chatbot',sub_i4s:'Instant data search',sub_i5:'Unlimited notifications',sub_i5s:'Real-time alerts for all roles',sub_i6:'Year-round technical support',sub_f1:'All dashboards: director, teacher, parent',sub_f2:'Unlimited instant notifications',sub_f3:'AI chatbot + comprehensive reports',sub_f4:'Direct technical support all year',sub_btn:'Subscribe now →',sub_order_email:'Order by email',sub_order_phone:'Call: +212 698 813 057',sub_note:'For subscription inquiries',sub_cta:'Subscribe 350 MAD / year',no_account:'No account yet?',sup_title:'Contact & Support',sup_email_lbl:'Email',sup_phone_lbl:'Phone / WhatsApp'}
+};
+
+const CR={
+ar:{0:'تغيب اليوم 34 تلميذاً من أصل 847. النسبة 4%.',1:'أحمد العمراني (3أ) — الأكثر غياباً بـ 12 غياباً هذا الشهر.',2:'نسبة الحضور الأسبوعية 94٪.',3:'مجموع غيابات الأسبوع: 156 تلميذاً موزعة على 5 أيام بمعدل 31 يومياً.',def:'يمكنك السؤال عن الغياب اليومي، الأسبوعي، أكثر التلاميذ غياباً، أو نسبة الحضور.'},
+fr:{0:'34 élèves absents aujourd\'hui sur 847. Taux: 4%.',1:'Ahmed El Omrani (3A) — le plus absent avec 12 absences ce mois.',2:'Taux de présence hebdomadaire: 94%.',3:'Total absences cette semaine: 156 élèves répartis sur 5 jours.',def:'Posez une question sur les absences, le taux de présence ou les élèves les plus absents.'},
+en:{0:'34 out of 847 students are absent today. Rate: 4%.',1:'Ahmed El Omrani (3A) — most absent with 12 absences this month.',2:'Weekly attendance rate: 94%.',3:'Total weekly absences: 156 students across 5 days, avg 31/day.',def:'Ask about daily absences, weekly stats, most absent students or attendance rates.'}
+};
+
+const STS=[
+  {id:'T001',n:'أحمد العمراني',a:'أع',c:'av-orange'},
+  {id:'T002',n:'فاطمة البكري',a:'فب',c:'av-pink'},
+  {id:'T003',n:'يوسف المنصوري',a:'يم',c:'av-teal'},
+  {id:'T004',n:'سلمى الحسناوي',a:'سح',c:'av-purple'},
+  {id:'T005',n:'رضا التمسماني',a:'رت',c:'av-blue'},
+  {id:'T006',n:'نجاة الزرهوني',a:'نز',c:'av-green'},
+  {id:'T007',n:'كريم البوهالي',a:'كب',c:'av-orange'},
+  {id:'T008',n:'آية بنعلي',a:'آب',c:'av-pink'}
+];
+const AB=new Set();
+let L='ar', CUR='landing';
+
+function setL(l){
+  L=l;
+  document.querySelectorAll('.lb').forEach((b,i)=>b.classList.toggle('on',['ar','fr','en'][i]===l));
+  document.documentElement.lang=l;
+  document.body.style.direction=T[l].dir;
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.getAttribute('data-k');
+    if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+  });
+  if(T[l].dir==='ltr'){
+    document.querySelectorAll('.form-group').forEach(g=>g.style.textAlign='left');
+  } else {
+    document.querySelectorAll('.form-group').forEach(g=>g.style.textAlign='right');
+  }
+  ulr();
+  const inp=document.getElementById('chinp');
+  if(inp) inp.placeholder=T[l].chip||'...';
+}
+
+function goto(s){
+  document.querySelectorAll('.screen').forEach(el=>{
+    el.classList.remove('active');
+  });
+  const el=document.getElementById('screen-'+s);
+  if(el){el.classList.add('active');CUR=s;}
+  if(s==='teacher') initT();
+}
+
+function loginAs(r){
+  document.getElementById('rsel').value=r;ulr();goto('login');
+}
+function ulr(){
+  const r=document.getElementById('rsel').value;
+  const m={ar:{director:'🏫 مدير المدرسة',teacher:'👨‍🏫 الأستاذ',parent:'👨‍👩‍👦 ولي الأمر'},fr:{director:'🏫 Directeur',teacher:'👨‍🏫 Enseignant',parent:'👨‍👩‍👦 Parent'},en:{director:'🏫 Principal',teacher:'👨‍🏫 Teacher',parent:'👨‍👩‍👦 Parent'}};
+  document.getElementById('login-role-badge').textContent=m[L][r]||'';
+}
+function doLogin(){goto(document.getElementById('rsel').value);}
+
+function dirTab(nm,btn){
+  document.querySelectorAll('#screen-director .tab-panel').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('dir-'+nm);
+  if(el) el.classList.add('active');
+  if(btn){
+    document.querySelectorAll('#screen-director .tab-item').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+function parTab(nm,btn){
+  document.querySelectorAll('#screen-parent .tab-panel').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('par-'+nm);
+  if(el) el.classList.add('active');
+  if(btn){
+    document.querySelectorAll('#screen-parent .tab-item').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+function setActiveNav(btn){
+  const nav=btn.closest('.bottom-nav');
+  if(nav) nav.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function initT(){
+  const n=new Date();
+  document.getElementById('tdate').textContent=n.toLocaleDateString();
+  document.getElementById('ttime').textContent=n.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const p=T[L].prs||'حاضر',ab=T[L].abl||'غائب';
+  document.getElementById('stlist').innerHTML=STS.map(s=>`
+    <div class="list-row" style="padding:10px 1rem">
+      <div class="lr-icon ${s.c}">${s.a}</div>
+      <div class="lr-info"><div class="lr-name">${s.n}</div><div class="lr-sub">${s.id}</div></div>
+      <div style="display:flex;gap:6px">
+        <button class="toggle-btn tog-present${!AB.has(s.id)?' tog-selected':''}" id="bp-${s.id}" onclick="sp('${s.id}')">${p}</button>
+        <button class="toggle-btn tog-absent${AB.has(s.id)?' tog-selected':''}" id="ba-${s.id}" onclick="sa('${s.id}')">${ab}</button>
+      </div>
+    </div>`).join('');
+  uac();
+}
+function sp(id){AB.delete(id);document.getElementById('bp-'+id).classList.add('tog-selected');document.getElementById('ba-'+id).classList.remove('tog-selected');uac();}
+function sa(id){AB.add(id);document.getElementById('ba-'+id).classList.add('tog-selected');document.getElementById('bp-'+id).classList.remove('tog-selected');uac();}
+function uac(){document.getElementById('acnt').innerHTML=AB.size+' '+(T[L].abl||'غائب');}
+function sndabs(){shntf(T[L].ntok||'تم الإرسال');}
+function shntf(m){const n=document.getElementById('toast');n.textContent='✓ '+m;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),3000);}
+function subContact(m){if(m==="email"){window.location.href="mailto:rahely.contact@gmail.com?subject=GHYABI%20-%20"+encodeURIComponent("طلب اشتراك سنوي - 350 درهم")+"&body="+encodeURIComponent("السلام عليكم،
+
+أرغب في الاشتراك في منصة غيابي.
+
+الاسم: 
+المؤسسة: 
+الهاتف: 
+
+شكراً");}else{window.location.href="tel:+212698813057";}}
+
+function sch(){
+  const i=document.getElementById('chinp'),v=i.value.trim();if(!v)return;
+  adm('usr',v);i.value='';
+  const r=CR[L],vl=v.toLowerCase();
+  let rep=r.def;
+  if(vl.includes('today')||v.includes('اليوم')||vl.includes('aujourd')) rep=r[0];
+  else if(v.includes('أكثر')||vl.includes('most')||vl.includes('plus ab')) rep=r[1];
+  else if(v.includes('نسبة')||vl.includes('rate')||vl.includes('taux')) rep=r[2];
+  else if(v.includes('أسبوع')||vl.includes('week')||vl.includes('semaine')) rep=r[3];
+  setTimeout(()=>adm('bot',rep),500);
+}
+function qa(n){document.getElementById('chinp').value=T[L]['q'+(n+1)]||'';sch();}
+function adm(r,t){
+  const m=document.getElementById('cmsg'),d=document.createElement('div');
+  d.className='msg '+r;
+  d.innerHTML=r==='bot'?`<div class="msg-av">🤖</div><div class="msg-bubble">${t}</div>`:`<div class="msg-bubble">${t}</div>`;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+
+function spk(t){
+  const tx={
+    n1:document.getElementById('n1b').textContent,
+    n2:document.getElementById('n2b').textContent,
+    abs:{ar:'غيابات أحمد: 12 غياباً هذا الشهر. آخر غياب كان يوم الاثنين في الرياضيات الساعة الثامنة.',fr:'12 absences ce mois. Dernière le lundi en maths à 8h.',en:'12 absences this month. Last on
